@@ -9,7 +9,7 @@ The levels of the gates (G1 to G3) and of the expectations (E1 to E10), the
 split, the counts of configurations, the cost, the twelve characteristics and
 the overfitting statistics were set before the code that tests them. A value
 that is still to be set is None here, with the milestone that sets it, and it is set in a commit of its own before any run
-that reads it. A level is never moved after a run that judges it.
+that reads it. No level, i.e., the threshold a gate or an expectation is judged against, is changed after the code that tests it has run.
 
 Gates and expectations are strict: each is reported as met or not met, in the
 same words either way, with its arithmetic. A gate not met stops the build. An
