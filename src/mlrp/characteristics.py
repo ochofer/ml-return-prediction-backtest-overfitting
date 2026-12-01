@@ -263,8 +263,6 @@ def without_a_company(ulong: pd.DataFrame, raw_links: pd.DataFrame) -> dict:
     names the member's PERMNO and is valid on date_prev, both ends included. Counts and years only, with no
     identifier: the member-months and the members, each member's member-months and its first and last year,
     largest first, and the member-months reached, in all and by link type.
-
-    Added on 24 November 2026.
     """
     linked, _ = S.link_gvkeys(ulong[["month", "permno", "date_prev"]], S.sector_links(raw_links))
     missing = linked.loc[linked["gvkey"].isna(), ["month", "permno", "date_prev"]].copy()

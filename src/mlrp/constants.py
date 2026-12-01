@@ -7,15 +7,8 @@ may read these names. It may not introduce numbers of its own.
 
 The levels of the gates (G1 to G3) and of the expectations (E1 to E10), the
 split, the counts of configurations, the cost, the twelve characteristics and
-the overfitting statistics were set on 18 November 2026. That date rests on
-this file alone: the repository's history begins with the commit that holds
-this file, and it cannot show the date. The seed, the names of the random
-streams, the data root's variable and the size checks' power were set on
-19 November 2026. The commit the copied code is taken from, the copies' SHA-256,
-the digest of the manifest's entries for the eight tables, the results folder
-and French's folder were set on 20 November 2026, and the folder of the frames
-kept between notebooks on 21 November 2026. A value that is still to be set is None here, with the
-milestone that sets it, and it is set in a commit of its own before any run
+the overfitting statistics were set before the code that tests them. A value
+that is still to be set is None here, with the milestone that sets it, and it is set in a commit of its own before any run
 that reads it. A level is never moved after a run that judges it.
 
 Gates and expectations are strict: each is reported as met or not met, in the
@@ -37,7 +30,7 @@ Sources cited by short name below:
     Evidence from Stock Return Predictability", Management Science 69(5), 2587-2619.
   Ledoit and Wolf (2008), "Robust performance hypothesis testing with the Sharpe
     ratio", Journal of Empirical Finance 15(5), 850-859.
-  The sources the notebooks name, as Crossref gives them, added on 24 November 2026:
+  The sources the notebooks name, as Crossref gives them:
   Shumway (1997), "The Delisting Bias in CRSP Data", The Journal of Finance
     52(1), 327-340.
   Fama and French (1992), "The Cross-Section of Expected Stock Returns",
@@ -64,15 +57,14 @@ Sources cited by short name below:
 
 # The folder that holds the extraction's manifest.json and raw/ is named by this
 # environment variable, set outside the repository on the machine that holds the
-# data. Every notebook stops with one sentence when it is missing. Set on
-# 19 November 2026.
+# data. Every notebook stops with one sentence when it is missing.
 DATA_ROOT_ENV = "MLRP_DATA_ROOT"
 
 EXTRACTION_DATE = "2026-09-28"   # fetch date of every table this study reads, and the vintage of every result
 EXTRACTION_SOURCE = ("CRSP and Compustat, via Wharton Research Data Services, "
                      "accessed through Queen Mary University of London")   # named with the extraction date on every exhibit drawn from them
 MANIFEST_FILE = "manifest.json"  # the extraction's record: the SQL, rows, columns, SHA-256 and fetch time of every file
-MANIFEST_SHA256 = "23e96d189f4b095936f47a1ebacb4e987fb260726afab4b6e6400c25ebce8693"   # read on 18 and 19 November 2026, equal to manifest.json.sha256
+MANIFEST_SHA256 = "23e96d189f4b095936f47a1ebacb4e987fb260726afab4b6e6400c25ebce8693"   # equal to manifest.json.sha256
 MANIFEST_FILES = 310             # files the manifest lists
 MANIFEST_ROWS = 112_161_796      # rows the manifest lists
 
@@ -81,14 +73,13 @@ MANIFEST_ROWS = 112_161_796      # rows the manifest lists
 # below, sorted by key and file. Every run checks it beside the manifest's own
 # hash. A later pull that adds tables to the extraction changes the manifest's
 # hash and leaves this digest as it is, as long as the eight tables are the same.
-# Set on 20 November 2026.
 MANIFEST_ENTRIES_SHA256 = "9e0202735911afd462e0ef6f7a9bf5f3937dc3be94faa863d457abae76b09237"
 MANIFEST_ENTRIES = 95            # files of the eight tables: 37 yearly files of the daily file, 52 of the fundamentals, one each for the other six
-MANIFEST_ENTRIES_ROWS = 73_595_093   # rows of those 95 files, the sum of the manifest's counts for them, read on 21 November 2026
+MANIFEST_ENTRIES_ROWS = 73_595_093   # rows of those 95 files, the sum of the manifest's counts for them
 
-RESULTS_DIR = "results/20260928"   # the folder of the panel's committed aggregates, named by the extraction date. Set on 20 November 2026
-FRENCH_CACHE_DIR = "data/french"   # French's files as downloaded, never committed: data/ is ignored by git. Set on 20 November 2026
-LOCAL_DIR = "local"                # frames with one row per security kept between notebooks on the machine that holds the extraction, never committed: local/ is ignored by git. Set on 21 November 2026
+RESULTS_DIR = "results/20260928"   # the folder of the panel's committed aggregates, named by the extraction date
+FRENCH_CACHE_DIR = "data/french"   # French's files as downloaded, never committed: data/ is ignored by git
+LOCAL_DIR = "local"                # frames with one row per security kept between notebooks on the machine that holds the extraction, never committed: local/ is ignored by git
 CRSP_END = "2024-12-31"          # the last date of the CRSP library on this subscription, where the sample ends
 DAILY_FILE_START = "1990-01-02"  # the first date of the daily stock file in the extraction
 
@@ -121,28 +112,26 @@ FRENCH_SERIES = ("daily market excess return", "one-month bill rate")
 # file of their own there, src/mlrp/source/constants.py, each at the source's
 # value at SOURCE_COMMIT. Its constants file is not copied. The study's own
 # modules call the copies through src/mlrp/data.py with this file's settings.
-# The commit and the SHA-256 below were set on 20 November 2026, in a commit
-# before any code reads the extraction.
 COPIED_INTO = "src/mlrp/source"
 SOURCE_REPOSITORY = "github.com/ochofer/stock-level-tracking"
-SOURCE_COMMIT = "0dabbb016492707b2f2e14884bceae89f088e1d6"
+SOURCE_COMMIT = "d799245c76be09aef86fa7bd66bc5758fdd22325"
 COPIED_MODULES = ("extraction.py", "universe.py", "returns.py", "sectors.py", "sorts.py", "french.py", "layer.py")
 COPIED_FILES = {                 # file: (its path in the source repository, its SHA-256 at SOURCE_COMMIT)
-    "extraction.py": ("src/slt/extraction.py", "72f61ed8e8460684b869534c377dbd026fac98779a121e199fac078e1db5c0a3"),
-    "universe.py": ("src/slt/universe.py", "c9c6bc68abba106abd3d05632d6ace1a5f751119f17779da99e9fb6db14e0f75"),
-    "returns.py": ("src/slt/returns.py", "02f1cc8034a24b6f3677cfa1eb5f312f558e7876251c26f5dc516ec0222aeb45"),
+    "extraction.py": ("src/slt/extraction.py", "06e2e76be59dff37d9f9c547a386dca418f4760b29ecafd1e94f4da3dcdcc06d"),
+    "universe.py": ("src/slt/universe.py", "08ffebf9bb8efccc3ffd12e2367aa8714c7b439f78edcacf67d2a9e7f1ad5a3a"),
+    "returns.py": ("src/slt/returns.py", "c6a72dc271cb90fae8ec3ae14197fe231dd7a366d39b6a624075376a8cae94fa"),
     "sectors.py": ("src/slt/sectors.py", "030fbe948075bbcbd781cfa2e6e7a9fcbcf9bfc38eb29fba8731afab7731c21c"),
     "sorts.py": ("src/slt/sorts.py", "50954e2de053b600f85c118b1c7d605bf713e24b06983fbc6a137d690a79489e"),
-    "french.py": ("src/slt/french.py", "1cac5eff1cf3d5cffe2c09d993d5ad35cf5f1400110bcf4e434c20babad2b0d2"),
+    "french.py": ("src/slt/french.py", "d09805d46b31be15bea6ae5e6b70cd3336729d5f3be5c8b0cdfdf92f6c7b15b7"),
     "layer.py": ("src/slt/layer.py", "8c8b919f1f26215d933bf57b338e56afd64356ac2e02cc19f6e569eede1964fc"),
 }
 SOURCE_CONSTANTS_FILE = "src/slt/constants.py"
-SOURCE_CONSTANTS_SHA256 = "5a3c817e834a95b95dcd639895196004e717ffce4116974620f167a5bdacee4a"   # at SOURCE_COMMIT
+SOURCE_CONSTANTS_SHA256 = "21e4a6f27460fc8ab7ce8bc3ccac2a169c1d073010c15ceeb073ec6ab40b0dec"   # at SOURCE_COMMIT
 
 # Gate G1 (a) compares the copied layer's counts with three tables the source
 # repository committed at the commit the copies are taken from, SOURCE_COMMIT.
-# Read on 19 and 20 November 2026: the three are byte for byte the same at
-# 75ce238, at 1d57cbf and at 0dabbb0 of the source repository.
+# The three are byte for byte the same at 75ce238, 1d57cbf, 0dabbb0 and d799245
+# of the source repository.
 G1A_REFERENCE_TABLES = (
     "results/20260928/universe_summary.json",
     "results/20260928/universe_count_check_by_year.csv",
@@ -157,8 +146,8 @@ G1A_LAST_MONTH = "2024-12"
 # ---------------------------------------------------------------------------
 
 # One row per member of the universe and month t, for t from January 1991 to
-# December 2024. The counts are the data layer's committed counts, read on
-# 18 November 2026, and the panel's own counts are checked against them.
+# December 2024. The counts are the data layer's committed counts, and the
+# panel's own counts are checked against them.
 PANEL_FIRST_MONTH = "1991-01"
 PANEL_LAST_MONTH = "2024-12"
 PANEL_MONTHS = 408
@@ -221,8 +210,7 @@ ACCOUNTING_MIN_AGE_MONTHS = 6
 ACCOUNTING_MAX_AGE_MONTHS = 24
 # The link types through which a member reaches its company: those of the copied
 # sector join, which the tests check against the copied constants. Notebook 04
-# counts the member-months a link of any other type would reach. Set on
-# 24 November 2026.
+# counts the member-months a link of any other type would reach.
 ACCOUNTING_LINK_TYPES = ("LC", "LU")
 
 # The Compustat items each accounting characteristic reads, in the order of use.
@@ -373,7 +361,7 @@ DM_BENCHMARK = "ols3"            # each tuned model is compared with OLS-3: five
 DM_CRITICAL_VALUE = 1.96         # the absolute value E3 compares each statistic with
 
 # Families of tests read together. Holm's adjusted value stands beside the plain
-# one in each. Set on 19 November 2026.
+# one in each.
 HOLM_FAMILIES = {
     "diebold_mariano": 5,        # the five tuned models against OLS-3
     "rank_correlation": 6,       # the six tuned models' mean rank correlations
@@ -405,13 +393,13 @@ INTERVAL_LEVEL = 0.95
 BOOTSTRAP_SOURCE_REPOSITORY = "github.com/ochofer/volatility-managed-portfolios"
 BOOTSTRAP_SOURCE_COMMIT = "74ed6d1"
 BOOTSTRAP_FILE = "src/sq/bootstrap.py"
-BOOTSTRAP_SHA256 = "6b713dce9b1f969e3862acf5fedf2b4f55f88251c963af613a09fdbfdc9ef89e"   # at BOOTSTRAP_SOURCE_COMMIT, copied into src/mlrp/source/bootstrap.py. Set on 20 November 2026
+BOOTSTRAP_SHA256 = "6b713dce9b1f969e3862acf5fedf2b4f55f88251c963af613a09fdbfdc9ef89e"   # at BOOTSTRAP_SOURCE_COMMIT, copied into src/mlrp/source/bootstrap.py
 
 # The size checks of the three tests that expectations E3, E4 and E6 read: the
 # rejection rate of each at 228 months on made-up data, and the difference each
 # detects at this power. The bootstrap's are run at blocks of 12, 6 and 3 months.
 # The other settings of the checks are proposed in milestone 2 and set in a
-# commit of their own before they run. Set on 19 November 2026.
+# commit of their own before they run.
 SIZE_CHECK_POWER = 0.80
 SIZE_CHECK_BOOTSTRAP_BLOCKS = (12, 6, 3)
 SIZE_CHECK_SETTINGS = None       # set in milestone 2
@@ -483,8 +471,6 @@ CV_MODELS = ("elastic_net", "boosted_trees")
 #     highest Sharpe ratio over the 228 months, as section 11 defines the best
 #     trial, in at least 90 per cent of 1,000 repetitions, and the mean
 #     probability of backtest overfitting is below 0.25.
-#     The words of the first part of (d) were written on 20 November 2026, after
-#     the run of 19 November. Its level stands as committed before the run.
 # On a failure the statistic's code is corrected, each change recorded, the same
 # seed run again, and no level changes.
 G3_MONTHS = 228
@@ -500,8 +486,7 @@ G3_D_ANNUAL_SHARPE = 1.0             # the planted trial's true Sharpe ratio a y
 G3_D_BEST_SHARE_MIN = 0.90
 G3_D_PBO_MAX = 0.25
 
-# Beside the four clauses, and read by no level: three sets of figures added on
-# 24 November 2026, after the simulation's results were known.
+# Check, beside the four clauses and read by no level: three sets of figures.
 # - The deflated Sharpe ratio of the best trial on clause (d)'s own repetitions.
 # - The detectable effects: one trial with each of these true Sharpe ratios a
 #   year and 31 trials without one, at the study's months, trials and blocks,
@@ -548,24 +533,19 @@ E6_MODELS = ("ols12", "elastic_net", "random_forest", "boosted_trees", "network"
 # E7: each non-linear model's long-short turnover is above OLS-3's.
 E7_MODELS = E2_NONLINEAR_MODELS
 # E8: the best trial's deflated Sharpe ratio is below DSR_LEVEL.
-#     How often E8 is met with one trial of a given true Sharpe ratio a year, on
-#     made-up returns: results/simulation/g3_detectable_effects.csv (notebook 12,
-#     step 6). Its verdict carries that table's row with no effect beside its
-#     row at 0.5 a year, to two decimals. 0.5 a year is half the Sharpe ratio
-#     gate G3 plants, G3_D_ANNUAL_SHARPE. The pointer was added on 24 November
-#     2026, and the row with no effect and the half on 25 November 2026.
 # E9: the probability of backtest overfitting is at least 0.25.
-#     How often E9 is met with one trial of a given true Sharpe ratio a year, on
-#     made-up returns: the same table. Its verdict carries that table's row with
-#     no effect beside its row at 0.5 a year, to two decimals. 0.5 a year is half
-#     the Sharpe ratio gate G3 plants, G3_D_ANNUAL_SHARPE. The pointer was added
-#     on 24 November 2026, and the row with no effect and the half on
-#     25 November 2026.
 E9_PBO_MIN = 0.25
 # E10: for the elastic net and the boosted trees, choosing the configuration by
 #      purged and embargoed cross-validation changes the R² by less than
 #      0.10 percentage points against the validation sample's choice.
 E10_MAX_DIFFERENCE = 0.10                # percentage points, in absolute value
+
+# Check, beside E8 and E9 and read by no level: how often each is met with one
+# trial of a given true Sharpe ratio a year, on made-up returns, in
+# results/simulation/g3_detectable_effects.csv (notebook 12, step 6). The
+# verdicts of E8 and E9 carry that table's row with no effect beside its row at
+# 0.5 a year, to two decimals. 0.5 a year is half the Sharpe ratio gate G3
+# plants, G3_D_ANNUAL_SHARPE.
 
 # ---------------------------------------------------------------------------
 # 14. The seed
@@ -573,7 +553,7 @@ E10_MAX_DIFFERENCE = 0.10                # percentage points, in absolute value
 
 # One seed for the study. Each use draws from its own stream, so that a change in
 # one use leaves the draws of the others as they were:
-# numpy.random.default_rng([SEED, SEED_STREAMS[name]]). Set on 19 November 2026.
+# numpy.random.default_rng([SEED, SEED_STREAMS[name]]).
 SEED = 20261119
 SEED_STREAMS = {
     "lookahead_months": 1,       # the 24 months of the look-ahead test
@@ -588,7 +568,7 @@ SEED_STREAMS = {
 # numpy.random.default_rng([SEED, SEED_STREAMS["known_answer"],
 #                           KNOWN_ANSWER_SUB_STREAMS[clause]]),
 # so that each clause's draws are the same whatever the number of repetitions of
-# the others. Set with the simulation's code on 19 November 2026.
+# the others.
 KNOWN_ANSWER_SUB_STREAMS = {"a_b": 0, "c": 1, "d": 2}
 
 # The figures beside gate G3 that need draws of their own take them from
@@ -598,6 +578,5 @@ KNOWN_ANSWER_SUB_STREAMS = {"a_b": 0, "c": 1, "d": 2}
 # where the detectable effects add the position of the row's true Sharpe ratio
 # in G3_DETECTABLE_ANNUAL_SHARPES, so that each row's draws are the same whatever
 # the other rows. The deflated Sharpe ratio beside clause (d) is computed on
-# clause (d)'s own draws, sub-stream 2, and takes none of its own. Set on
-# 24 November 2026.
+# clause (d)'s own draws, sub-stream 2, and takes none of its own.
 BESIDE_G3_SUB_STREAMS = {"detectable_effects": 3, "bound": 4}

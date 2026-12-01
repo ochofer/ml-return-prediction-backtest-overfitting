@@ -3,7 +3,7 @@ Code copied verbatim from two other repositories, so that this study runs on the
 bootstrap as the studies that built and tested them.
 
 - extraction.py, universe.py, returns.py, sectors.py, sorts.py, french.py and layer.py: Stock-Level Tracking,
-  github.com/ochofer/stock-level-tracking, src/slt/ at commit 0dabbb0. They read the extraction in place, build
+  github.com/ochofer/stock-level-tracking, src/slt/ at commit d799245. They read the extraction in place, build
   the S&P 500's point-in-time members and their monthly returns with the delisting rule, link each member to its
   Compustat company, compute momentum and the Newey-West standard error, and load French's files.
 - bootstrap.py: Signal Evaluation, github.com/ochofer/volatility-managed-portfolios, src/sq/bootstrap.py at commit

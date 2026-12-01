@@ -31,7 +31,7 @@ Gate G3 tests the code of the two overfitting statistics, in four clauses, on ma
 
 CRSP and Compustat, via Wharton Research Data Services, accessed through Queen Mary University of London, in an extraction of 28 September 2026, and Kenneth French's data library. The repository holds no data: code, tests and aggregates only.
 
-The universe, the monthly returns and the reading of the extraction come from the data code of [Stock-level index tracking](https://github.com/ochofer/stock-level-tracking), whose seven modules are copied unchanged into `src/mlrp/source/` from its commit 0dabbb0. The interval for the difference of two Sharpe ratios comes from [Volatility-managed portfolios](https://github.com/ochofer/volatility-managed-portfolios), whose `bootstrap.py` is copied unchanged from its commit 74ed6d1. The tests check that every copy is unchanged. `src/mlrp/data.py` calls the copies with this study's settings.
+The universe, the monthly returns and the reading of the extraction come from the data code of [Stock-level index tracking](https://github.com/ochofer/stock-level-tracking), whose seven modules are copied unchanged into `src/mlrp/source/` from its commit d799245. The interval for the difference of two Sharpe ratios comes from [Volatility-managed portfolios](https://github.com/ochofer/volatility-managed-portfolios), whose `bootstrap.py` is copied unchanged from its commit 74ed6d1. The tests check that every copy is unchanged. `src/mlrp/data.py` calls the copies with this study's settings.
 
 ## Notebooks
 

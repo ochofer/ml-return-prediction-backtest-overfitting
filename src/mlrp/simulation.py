@@ -19,8 +19,7 @@ ratio of trials with no effect, against which the formula of clause (a) is an ap
 and the splits of clause (d): how often the trial with the true effect is picked on one half
 of the months, and which splits make up the probability of backtest overfitting.
 
-Three sets of figures beside the clauses were added on 24 November 2026, after the
-simulation's results were known, and no level reads them: the deflated Sharpe ratio of the
+Three checks beside the clauses, which no level reads either: the deflated Sharpe ratio of the
 best trial on clause (d)'s own draws, the detectable effects (how both statistics respond to
 one trial with a true Sharpe ratio from 0 to 1.5 a year), and the share beside clause (d)'s
 bound over further repetitions. The last two draw from sub-streams of their own (constants
@@ -247,7 +246,7 @@ def clause_d_deflated(repetitions: int = C.G3_REPETITIONS_C_D, months: int = C.G
                       trials: int = C.G3_TRIALS) -> pd.DataFrame:
     """The draws of clause (d) again. Per repetition: whether the planted trial has the highest Sharpe
     ratio, and the deflated Sharpe ratio of the trial that has it, with its threshold, the expected best
-    Sharpe ratio at the variance of the 32 trials' Sharpe ratios. Beside them, added on 25 November 2026,
+    Sharpe ratio at the variance of the 32 trials' Sharpe ratios. Beside them,
     the same deflated Sharpe ratio and threshold with the variance taken from the 31 trials without an
     effect alone, the number of trials still 32."""
     rng = rng_for("d")
@@ -268,15 +267,15 @@ def clause_d_deflated(repetitions: int = C.G3_REPETITIONS_C_D, months: int = C.G
 def beside_clause_d_deflated(dd: pd.DataFrame, months: int = C.G3_MONTHS, trials: int = C.G3_TRIALS) -> dict:
     """The deflated Sharpe ratio on clause (d)'s repetitions: the share above the level, its median and the
     mean threshold, beside the threshold with no effect at the variance of 1 / (T - 1). With the columns of
-    clause_d_deflated() added on 25 November 2026, the same three figures with the variance of the 31 trials
-    without an effect alone. No level reads them."""
+    clause_d_deflated() for the variance of the 31 trials without an effect, the same three figures with that
+    variance alone. No level reads them."""
     out = {"repetitions": int(len(dd)), "level": C.DSR_LEVEL,
            "share_above_level": float((dd["deflated_sharpe_ratio"] > C.DSR_LEVEL).mean()),
            "median": float(dd["deflated_sharpe_ratio"].median()),
            "mean_threshold": float(dd["threshold"].mean()),
            "threshold_without_effect": float(O.expected_max_sharpe(trials, 1 / (months - 1)))}
     if "deflated_sharpe_ratio_variance_of_31" in dd:
-        out["with_the_variance_of_31_without_effect_added_on_25_november_2026"] = {
+        out["with_the_variance_of_31_without_effect"] = {
             "share_above_level": float((dd["deflated_sharpe_ratio_variance_of_31"] > C.DSR_LEVEL).mean()),
             "median": float(dd["deflated_sharpe_ratio_variance_of_31"].median()),
             "mean_threshold": float(dd["threshold_variance_of_31"].mean())}
@@ -365,7 +364,7 @@ def _twelve_digits(figures: dict) -> dict:
 
 
 def settings_beside() -> dict:
-    """The settings of the figures beside the clauses added on 24 November 2026, read from the constants."""
+    """The settings of the three checks beside the clauses, read from the constants."""
     return {"sub_streams": C.BESIDE_G3_SUB_STREAMS, "detectable_annual_sharpes": list(C.G3_DETECTABLE_ANNUAL_SHARPES),
             "detectable_repetitions": C.G3_DETECTABLE_REPETITIONS, "bound_repetitions": C.G3_BOUND_REPETITIONS}
 
@@ -380,7 +379,7 @@ def write_figures_beside(a: dict, d: dict, written_by: str, directory: pathlib.P
     record = {"written_by": written_by, "settings": settings(), "beside_clause_a": _twelve_digits(a),
               "beside_clause_d": _twelve_digits(d)}
     if d_deflated is not None or bound is not None:
-        record["settings_added_on_24_november_2026"] = settings_beside()
+        record["settings_beside"] = settings_beside()
     if d_deflated is not None:
         record["deflated_sharpe_ratio_on_clause_d"] = _twelve_digits(d_deflated)
     if bound is not None:

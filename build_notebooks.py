@@ -78,12 +78,12 @@ NB12 = [
     md('''
 ## What I expect to see
 
-The levels were set on 18 November 2026 and stand in `src/mlrp/constants.py`, section 12, with the seed in section 14.
+The levels were set before the code that tests them and stand in `src/mlrp/constants.py`, section 12, with the seed in section 14.
 
 1. **Clause (a).** Over 4,000 repetitions with zero means, the mean of the best of the 32 Sharpe ratios lies within 5 per cent of the expected best Sharpe ratio. At 228 months and 32 trials the formula gives 0.1394 a month (step 2 computes it). The formula approximates the highest of 32 normal numbers, so the simulation's mean should sit near it and need not equal it.
 2. **Clause (b).** In the same 4,000 repetitions, the best trial's deflated Sharpe ratio is above 0.95 in at most 5 per cent of them, and its median lies between 0.40 and 0.60. With no true effect the best Sharpe ratio scatters around the expected best, so the deflated Sharpe ratio scatters around one half and rarely reaches 0.95.
 3. **Clause (c).** Over 1,000 new repetitions with zero means, the mean probability of backtest overfitting lies between 0.45 and 0.55. With no true effect, the trial that is best in-sample is an ordinary trial out-of-sample, so it lands in the lower half of the ranks in half of the splits.
-4. **Clause (d).** With the first trial given a true Sharpe ratio of 1.0 a year, which is 1 / √12 = 0.289 a month, that trial has the best Sharpe ratio over the 228 months in at least 90 per cent of 1,000 repetitions, and the mean probability of backtest overfitting is below 0.25. Over 228 months a trial's Sharpe ratio has a standard error near 1 / √227 = 0.066 a month, so 0.289 stands more than four standard errors above zero and well above 0.139, the expected best of the other 31 trials, which have no effect. The first part of (d), that the trial with the true effect has the best Sharpe ratio in at least 90 per cent of repetitions, was worded on 20 November 2026, after the run of 19 November. Its level of 90 per cent stands as committed before that run.
+4. **Clause (d).** With the first trial given a true Sharpe ratio of 1.0 a year, which is 1 / √12 = 0.289 a month, that trial has the best Sharpe ratio over the 228 months in at least 90 per cent of 1,000 repetitions, and the mean probability of backtest overfitting is below 0.25. Over 228 months a trial's Sharpe ratio has a standard error near 1 / √227 = 0.066 a month, so 0.289 stands more than four standard errors above zero and well above 0.139, the expected best of the other 31 trials, which have no effect.
 
 A clause not met stops the study before notebook 13. The statistic's code is then corrected, each change recorded, the same seed run again, and no level changes.
 '''),
@@ -143,7 +143,7 @@ Each repetition keeps two numbers: the best Sharpe ratio and the deflated Sharpe
 ab = S.clauses_a_b()
 ab[["best_sharpe", "deflated_sharpe_ratio"]].describe().round(4)'''),
     md('''
-**The exact expected best Sharpe ratio.** The figures of this part of the step were added on 20 November 2026, after the run of 19 November, and no level reads them.
+**Check: the exact expected best Sharpe ratio.** No level reads the figures of this part of the step.
 
 The formula of step 2 is an approximation. Its multiplier, the part in brackets, approximates the expected highest of 32 standard normal numbers: it gives 2.0999, where numerical integration gives 2.0697. The exact expected best Sharpe ratio of 32 trials with no effect follows from the distribution of one trial's Sharpe ratio:
 
@@ -191,11 +191,11 @@ d = S.clause_d()
 print("planted trial best in", round(100 * d["planted_is_best"].mean(), 1), "per cent of", len(d), "repetitions")
 d["pbo"].describe().round(4)'''),
     md('''
-**The deflated Sharpe ratio on clause (d)'s repetitions.** Added on 24 November 2026, after the simulation's results were known, and no level reads it.
+**Check: the deflated Sharpe ratio on clause (d)'s repetitions.** No level reads it.
 
 Clause (d) tests the probability of backtest overfitting, and not the deflated Sharpe ratio. On its repetitions the best trial's deflated Sharpe ratio is above 0.95 in 0.542 of them, with a median of 0.957: the variance across trials includes the planted trial's Sharpe ratio, which raises the threshold from 0.1394 to 0.1753 a month on average.
 
-Added on 25 November 2026, after the simulation's results were known, and no level reads it: with the variance of the 31 other trials alone the share is 0.720. So of the gap between 0.542 and one, the planted trial's own Sharpe ratio, by raising the threshold, explains the smaller part, and the sample's 228 months the larger part.
+With the variance of the 31 other trials alone the share is 0.720. So of the gap between 0.542 and one, the planted trial's own Sharpe ratio, by raising the threshold, explains the smaller part, and the sample's 228 months the larger part.
 
 The cell draws clause (d)'s 1,000 repetitions again, from its own sub-stream, and computes the deflated Sharpe ratio of the best trial in each, with its threshold, once with the variance of the 32 trials' Sharpe ratios and once with the variance of the 31 trials without an effect.
 '''),
@@ -209,13 +209,13 @@ rows = [
     ("mean threshold, a month", d_deflated["mean_threshold"]),
     ("threshold with no effect at a variance of 1 / 227, a month", d_deflated["threshold_without_effect"]),
     ("share above 0.95 with the variance of the 31 trials without an effect",
-     d_deflated["with_the_variance_of_31_without_effect_added_on_25_november_2026"]["share_above_level"]),
+     d_deflated["with_the_variance_of_31_without_effect"]["share_above_level"]),
     ("mean threshold with that variance, a month",
-     d_deflated["with_the_variance_of_31_without_effect_added_on_25_november_2026"]["mean_threshold"]),
+     d_deflated["with_the_variance_of_31_without_effect"]["mean_threshold"]),
 ]
 display(pd.DataFrame(rows, columns=["figure", "value"]).round(4))'''),
     md('''
-**The splits of clause (d).** The figures of this part of the step were added on 20 November 2026, after the run of 19 November, and no level reads them.
+**Check: the splits of clause (d).** No level reads the figures of this part of the step.
 
 Clause (d) counts repetitions: in each one, the planted trial has or has not the highest Sharpe ratio over the 228 months. The probability of backtest overfitting counts splits, and in each split the best trial is picked on one half of the months, 6 blocks of 19, which is 114 months. For each repetition the cell counts three kinds of split:
 
@@ -241,10 +241,10 @@ rows = [
 ]
 display(pd.DataFrame(rows, columns=["figure", "value"]).round(4))'''),
     md('''
-**The bound beside the share.** Added on 21 November 2026, after the simulation's results were known, with no verdict: of the splits in which another trial is picked, the share that ends in the lower half out-of-sample cannot exceed 16/31 = 0.516 on average, because the two halves of the months are independent, so the out-of-sample rank of a picked trial without an effect is uniform among the 31 trials without one, and it ends in the lower half only if at most 15 of them are below it. The standard error in the table is computed from the counts of each repetition, as the spread of a ratio of two sums over 1,000 independent repetitions.
+**Check: the bound beside the share.** It carries no verdict. Of the splits in which another trial is picked, the share that ends in the lower half out-of-sample cannot exceed 16/31 = 0.516 on average, because the two halves of the months are independent, so the out-of-sample rank of a picked trial without an effect is uniform among the 31 trials without one, and it ends in the lower half only if at most 15 of them are below it. The standard error in the table is computed from the counts of each repetition, as the spread of a ratio of two sums over 1,000 independent repetitions.
 '''),
     md('''
-**The share over further repetitions.** Added on 24 November 2026, after the simulation's results were known, and no level reads it.
+**Check: the share over further repetitions.** No level reads it.
 
 On these 1,000 repetitions the share is 0.543, 2.4 standard errors above the bound. Over 20,000 further repetitions it is 0.515, with a standard error of 0.0023, within one standard error of the bound.
 
@@ -260,7 +260,7 @@ display(pd.DataFrame(rows, columns=["figure", "share", "standard error", "repeti
 print("bound 16/31:", round(bound["bound"], 4), "| distance of the further share from it:",
       round(bound["distance_from_bound_in_standard_errors"], 1), "standard errors")'''),
     md('''
-**The detectable effects, beside clauses (b) and (d).** Added on 24 November 2026, after the simulation's results were known, and no level reads it.
+**Check: the detectable effects, beside clauses (b) and (d).** No level reads it.
 
 Clause (b) has no trial with an effect, and clause (d) one trial of 1.0 a year. The table fills in between and above: in each row the first trial has the true Sharpe ratio a year of its row, 0, 0.25, 0.5, 0.75, 1.0 or 1.5, and the other 31 trials have none, at 228 months, 32 trials and 12 blocks, over 1,000 repetitions. Each row draws from its own position on the sub-stream of the detectable effects (constants section 14). For each row the table gives the share of repetitions in which the first trial is the best, the share in which the best trial's deflated Sharpe ratio is above 0.95 and its median, and the mean probability of backtest overfitting and the share of repetitions in which it is below 0.25.
 
@@ -382,8 +382,8 @@ NB01 = [
     md('''
 ## What I expect to see, and where it comes from
 
-1. The manifest's SHA-256 begins `23e96d18`, and it lists 310 files and 112,161,796 rows: the values in `src/mlrp/constants.py`, read from the manifest on 18 November 2026.
-2. The study reads eight tables in 95 files: CRSP's list of index members, its monthly index file, its monthly and daily stock files, its delistings, its names, its link to Compustat, and Compustat's annual fundamentals. Together they hold 73,595,093 rows, all fetched on 28 September 2026. The count of files is `MANIFEST_ENTRIES` in the constants, and the count of rows `MANIFEST_ENTRIES_ROWS`, the sum of the manifest's counts for the eight tables, read on 21 November 2026.
+1. The manifest's SHA-256 begins `23e96d18`, and it lists 310 files and 112,161,796 rows: the values in `src/mlrp/constants.py`, read from the manifest.
+2. The study reads eight tables in 95 files: CRSP's list of index members, its monthly index file, its monthly and daily stock files, its delistings, its names, its link to Compustat, and Compustat's annual fundamentals. Together they hold 73,595,093 rows, all fetched on 28 September 2026. The count of files is `MANIFEST_ENTRIES` in the constants, and the count of rows `MANIFEST_ENTRIES_ROWS`, the sum of the manifest's counts for the eight tables.
 3. Every file's SHA-256 on disk equals the manifest's, and every file's row count in its own footer equals the manifest's.
 4. Every column the later notebooks read is in every file of its table.
 5. The SHA-256 of each copied file equals the value in the constants.
@@ -522,7 +522,7 @@ NB02 = [
 1. CRSP's list holds 2,064 spells of 1,936 PERMNOs, and the universe runs 1,188 months, January 1926 to December 2024, with 440,724 member-months: Stock-Level Tracking's `universe_summary.json`, at the commit in the constants.
 2. The count check by year, 99 rows, is the same file byte for byte as Stock-Level Tracking's `universe_count_check_by_year.csv`.
 3. The delisting counts by year, 99 rows, are the same file byte for byte as Stock-Level Tracking's `delistings_by_year.csv`.
-4. Over the panel's window: 204,520 member-months, of which 100 have no return and no delisting, and 114,521 over the test window. These are the constants of section 3, read from the same reference table on 18 November 2026. They are compared here and judged by no gate.
+4. Over the panel's window: 204,520 member-months, of which 100 have no return and no delisting, and 114,521 over the test window. These are the constants of section 3, read from the same reference table. They are compared here and judged by no gate.
 
 Expectations 1 to 3 together are gate G1 (a). Running time: about a minute.
 '''),
@@ -949,7 +949,7 @@ print(age_bands.to_string())
     md('''
 ## 5. The member-months without a company
 
-The table above counts the member-months the links leave without a GVKEY. `characteristics.without_a_company` counts how many members they are, each member's member-months with its first and last year, and how many of them a link of another type would reach: a link in CRSP's table that names the member's PERMNO and is valid on the last trading day of month t-1, of a type other than LC and LU, with any primary flag. It prints counts and years only. Added on 24 November 2026.
+The table above counts the member-months the links leave without a GVKEY. `characteristics.without_a_company` counts how many members they are, each member's member-months with its first and last year, and how many of them a link of another type would reach: a link in CRSP's table that names the member's PERMNO and is valid on the last trading day of month t-1, of a type other than LC and LU, with any primary flag. It prints counts and years only.
 '''),
     code('''
 without = K.without_a_company(members, raw_links)

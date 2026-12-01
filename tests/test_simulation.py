@@ -150,7 +150,7 @@ def test_the_figures_beside_are_written_to_a_file_of_their_own(tmp_path):
     bound = S.bound_share(FEW)
     S.write_figures_beside(a, d, written_by="test", directory=tmp_path, d_deflated=dd, bound=bound)
     saved = json.load(open(path, encoding="utf-8"))
-    assert saved["settings_added_on_24_november_2026"] == json.loads(json.dumps(S.settings_beside()))
+    assert saved["settings_beside"] == json.loads(json.dumps(S.settings_beside()))
     assert math.isclose(saved["deflated_sharpe_ratio_on_clause_d"]["median"], dd["median"], rel_tol=1e-11)
     assert math.isclose(saved["bound_further_repetitions"]["standard_error"], bound["standard_error"], rel_tol=1e-11)
     table = S.detectable_effects((0.0, 1.0), FEW)
@@ -158,7 +158,7 @@ def test_the_figures_beside_are_written_to_a_file_of_their_own(tmp_path):
     assert written == tmp_path / "g3_detectable_effects.csv" and len(written.read_text().splitlines()) == 3
 
 
-# The three sets of figures beside the clauses added on 24 November 2026.
+# The three checks beside the clauses.
 
 def test_the_beside_sub_streams_are_set_in_the_constants_and_differ_from_the_clauses():
     assert not set(C.BESIDE_G3_SUB_STREAMS.values()) & set(C.KNOWN_ANSWER_SUB_STREAMS.values())
@@ -182,7 +182,7 @@ def test_the_deflated_sharpe_ratio_on_clause_d_uses_clause_d_draws():
     assert math.isclose(dd["threshold_variance_of_31"].iloc[0],
                         O.expected_max_sharpe(C.G3_TRIALS, float(np.var(srs[1:], ddof=1))))
     assert (dd["threshold_variance_of_31"] < dd["threshold"]).all()
-    beside_31 = out["with_the_variance_of_31_without_effect_added_on_25_november_2026"]
+    beside_31 = out["with_the_variance_of_31_without_effect"]
     assert beside_31["share_above_level"] == (dd["deflated_sharpe_ratio_variance_of_31"] > C.DSR_LEVEL).mean()
 
 
@@ -226,8 +226,8 @@ def test_the_figures_notebook_12_quotes_from_its_run():
         f"{(d['share_lower_when_other_picked'] - d['share_lower_bound_without_effect']) / d['share_lower_when_other_picked_se']:.1f} standard errors above the bound",
         f"Over {bound['repetitions']:,} further repetitions it is {bound['share_lower_when_other_picked']:.3f}, "
         f"with a standard error of {bound['standard_error']:.4f}",
-        f"with the variance of the 31 other trials alone the share is "
-        f"{dd['with_the_variance_of_31_without_effect_added_on_25_november_2026']['share_above_level']:.3f}",
+        f"With the variance of the 31 other trials alone the share is "
+        f"{dd['with_the_variance_of_31_without_effect']['share_above_level']:.3f}",
         f"E8 would be met in {effects.loc[0.0, 'share_e8_met']:.2f} of the repetitions and E9 in {effects.loc[0.0, 'share_e9_met']:.2f}",
         f"they would be met in {effects.loc[0.5, 'share_e8_met']:.2f} and {effects.loc[0.5, 'share_e9_met']:.2f}",
     ]
