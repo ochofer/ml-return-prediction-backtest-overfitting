@@ -1,7 +1,7 @@
 """
 The study's access to the extraction and to French's library, through the copied data layer.
 
-The modules in src/mlrp/source/ are Stock-Level Tracking's, copied unchanged. Three of their assumptions do not
+The modules in src/mlrp/source/ are S&P 500 index tracking and performance attribution's, copied unchanged. Three of their assumptions do not
 hold in this repository, and this module wraps the copies so that none of them is edited:
 
 - Where files go. The copied extraction.repo_root() is the folder two levels above its own file, which for a copy

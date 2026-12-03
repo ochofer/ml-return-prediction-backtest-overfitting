@@ -45,7 +45,7 @@ Sources cited by short name below:
     Expected Returns", The Journal of Finance 61(1), 259-299.
   Anderson and Dyl (2007), "Trading Volume: NASDAQ and the NYSE", Financial
     Analysts Journal 63(3), 79-86.
-  Stock-Level Tracking: github.com/ochofer/stock-level-tracking, whose data layer
+  S&P 500 index tracking and performance attribution: github.com/ochofer/stock-level-tracking, whose data layer
     this study copies (section 2).
   Signal Evaluation: github.com/ochofer/volatility-managed-portfolios, whose
     block bootstrap this study copies (section 9).
@@ -104,10 +104,10 @@ TABLE_COUNT = 8
 FRENCH_SERIES = ("daily market excess return", "one-month bill rate")
 
 # ---------------------------------------------------------------------------
-# 2. The copied data layer: the universe and the returns of Stock-Level Tracking
+# 2. The copied data layer: the universe and the returns of S&P 500 index tracking and performance attribution
 # ---------------------------------------------------------------------------
 
-# Seven modules of Stock-Level Tracking's package are copied verbatim into
+# Seven modules of S&P 500 index tracking and performance attribution's package are copied verbatim into
 # src/mlrp/source/. The names of the source's constants that they read are in a
 # file of their own there, src/mlrp/source/constants.py, each at the source's
 # value at SOURCE_COMMIT. Its constants file is not copied. The study's own

@@ -1,6 +1,6 @@
 """
 The source repository's values at commit d799245, kept so that the copies import, and not this study's
-parameters. The seven modules copied from Stock-Level Tracking into this folder read their constants by the
+parameters. The seven modules copied from S&P 500 index tracking and performance attribution into this folder read their constants by the
 source's names; this file holds every name they reference and no other, each at its value in src/slt/constants.py
 at that commit (SHA-256 constants.SOURCE_CONSTANTS_SHA256 in this package's parent), with the source line beside
 it. bootstrap.py reads no constant. No module outside this folder reads this file: the study's own modules pass

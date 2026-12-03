@@ -375,7 +375,7 @@ NB01 = [
 | SHA-256 hash | a fingerprint of 64 characters computed from a file's bytes. A change of one byte changes the hash |
 | digest of the entries | the SHA-256 of the manifest's records for the study's eight tables alone: each file's name, rows and hash. A pull that adds other tables to the extraction changes the manifest's hash and leaves this digest as it is |
 | table | one of the extraction's datasets, such as CRSP's monthly stock file. A table is stored in one file or in one file per year |
-| copied code | seven modules of the study Stock-Level Tracking and one of the study Volatility-managed portfolios, copied unchanged into `src/mlrp/source/` |
+| copied code | seven modules of the study S&P 500 index tracking and performance attribution and one of the study Volatility-managed portfolios, copied unchanged into `src/mlrp/source/` |
 | Sharpe ratio | a portfolio's mean return over the standard deviation of its return |
 | provenance record | `results/20260928/provenance.json`: the extraction, its two checks, the fetch dates, the commits the copied code comes from and the versions of the tools every later result was built with |
 '''),
@@ -437,7 +437,7 @@ print({key: len(cols) for key, cols in D.COLUMNS.items()})
     md('''
 ## 4. The copied code
 
-The universe, the returns and the reading of the extraction come from Stock-Level Tracking's data layer, copied unchanged from its commit named in the constants, and the interval for the difference of two Sharpe ratios comes from Volatility-managed portfolios. The SHA-256 of each copy is computed here and compared with the constants. The tests compare each copy with its source file as well.
+The universe, the returns and the reading of the extraction come from S&P 500 index tracking and performance attribution's data layer, copied unchanged from its commit named in the constants, and the interval for the difference of two Sharpe ratios comes from Volatility-managed portfolios. The SHA-256 of each copy is computed here and compared with the constants. The tests compare each copy with its source file as well.
 '''),
     code('''
 source = ROOT / C.COPIED_INTO
@@ -475,7 +475,7 @@ print(summary.to_string(index=False))
 ## What was learned, and what could be wrong
 
 - The table above sets each expectation of this notebook beside its result.
-- A hash shows that a file has not changed since it was fetched. It does not show that the file holds what the vendor intended. Notebook 02 tests the universe and the returns against Stock-Level Tracking's counts, which were themselves tested against CRSP's own counts and returns.
+- A hash shows that a file has not changed since it was fetched. It does not show that the file holds what the vendor intended. Notebook 02 tests the universe and the returns against S&P 500 index tracking and performance attribution's counts, which were themselves tested against CRSP's own counts and returns.
 - CRSP corrects its history with each release of its data, so the same queries run later can return other files, with other hashes, for reasons that are not errors.
 - The row counts in the manifest and in the footers are both counts of rows as stored. Neither says anything about a value inside a row. Notebooks 03 and 04 count the missing values of each characteristic by year.
 '''),
@@ -487,11 +487,11 @@ print(summary.to_string(index=False))
 
 NB02 = [
     md('''
-# 02 The universe and its returns, checked against Stock-Level Tracking
+# 02 The universe and its returns, checked against S&P 500 index tracking and performance attribution
 
-**What this notebook does.** It builds the universe, the S&P 500's members month by month, and their monthly returns with delistings applied, with the code copied from Stock-Level Tracking. It then checks that the copy gives Stock-Level Tracking's committed counts to the last digit, and counts the member-months of the panel's window.
+**What this notebook does.** It builds the universe, the S&P 500's members month by month, and their monthly returns with delistings applied, with the code copied from S&P 500 index tracking and performance attribution. It then checks that the copy gives S&P 500 index tracking and performance attribution's committed counts to the last digit, and counts the member-months of the panel's window.
 
-**Why it comes here.** The copied data layer was built and tested in Stock-Level Tracking, against CRSP's own count of members and its own index returns. Reproducing that study's committed tables here shows that the copy, run on this machine's extraction through this study's wrapper, is the same layer. Everything after this notebook rests on it.
+**Why it comes here.** The copied data layer was built and tested in S&P 500 index tracking and performance attribution, against CRSP's own count of members and its own index returns. Reproducing that study's committed tables here shows that the copy, run on this machine's extraction through this study's wrapper, is the same layer. Everything after this notebook rests on it.
 
 **What it judges.** Gate G1 (a). If it is not met, nothing after this notebook runs.
 
@@ -509,19 +509,19 @@ NB02 = [
 | CRSP's count | the number of securities in the index on a day, which CRSP stores on each row of its monthly index file |
 | count check | the universe's count in each month beside CRSP's count on the same day, summarised by year: the mean difference and the months more than 10 names apart |
 | delisting | the end of a stock's listing on its exchange. CRSP records its date, a code for its reason and, where it can, a delisting return |
-| delisting rule | Stock-Level Tracking's rule for a delisting, after Shumway (1997): CRSP's delisting return where it gives one, minus 30 per cent for a code from 400 to 599 where it gives none, and zero for any other code. In a month with both a return and a delisting return, the two are compounded |
+| delisting rule | S&P 500 index tracking and performance attribution's rule for a delisting, after Shumway (1997): CRSP's delisting return where it gives one, minus 30 per cent for a code from 400 to 599 where it gives none, and zero for any other code. In a month with both a return and a delisting return, the two are compounded |
 | total return | the month's return with dividends and with the delisting rule applied |
 | start-of-month capitalisation | the absolute price times shares outstanding at the end of month t-1, in thousands of dollars |
-| reference table | one of the three tables Stock-Level Tracking committed at the commit the copied code is taken from, read from GitHub by that commit's hash |
+| reference table | one of the three tables S&P 500 index tracking and performance attribution committed at the commit the copied code is taken from, read from GitHub by that commit's hash |
 | gate G1 (a) | the copied layer gives the reference tables' member-months, count check by year and delisting counts by year to the last digit |
 | panel's window | the months January 1991 to December 2024, the months of the study's panel. The test window, January 2006 to December 2024, is its last 228 months |
 '''),
     md('''
 ## What I expect to see, and where it comes from
 
-1. CRSP's list holds 2,064 spells of 1,936 PERMNOs, and the universe runs 1,188 months, January 1926 to December 2024, with 440,724 member-months: Stock-Level Tracking's `universe_summary.json`, at the commit in the constants.
-2. The count check by year, 99 rows, is the same file byte for byte as Stock-Level Tracking's `universe_count_check_by_year.csv`.
-3. The delisting counts by year, 99 rows, are the same file byte for byte as Stock-Level Tracking's `delistings_by_year.csv`.
+1. CRSP's list holds 2,064 spells of 1,936 PERMNOs, and the universe runs 1,188 months, January 1926 to December 2024, with 440,724 member-months: S&P 500 index tracking and performance attribution's `universe_summary.json`, at the commit in the constants.
+2. The count check by year, 99 rows, is the same file byte for byte as S&P 500 index tracking and performance attribution's `universe_count_check_by_year.csv`.
+3. The delisting counts by year, 99 rows, are the same file byte for byte as S&P 500 index tracking and performance attribution's `delistings_by_year.csv`.
 4. Over the panel's window: 204,520 member-months, of which 100 have no return and no delisting, and 114,521 over the test window. These are the constants of section 3, read from the same reference table. They are compared here and judged by no gate.
 
 Expectations 1 to 3 together are gate G1 (a). Running time: about a minute.
@@ -544,7 +544,7 @@ print(f"months {len(matrix)}, from {matrix.index[0]} to {matrix.index[-1]} | mem
     md('''
 ## 2. The count check against the reference table
 
-The universe's count in month t is set beside CRSP's count on its row for month t-1, which is the count on the same day, the last trading day of month t-1. The table by year is written with the same writer as Stock-Level Tracking's and compared with the reference table byte for byte, and by SHA-256.
+The universe's count in month t is set beside CRSP's count on its row for month t-1, which is the count on the same day, the last trading day of month t-1. The table by year is written with the same writer as S&P 500 index tracking and performance attribution's and compared with the reference table byte for byte, and by SHA-256.
 '''),
     code('''
 def against_reference(name, frame):
@@ -641,8 +641,8 @@ if not g1a["g1a_met"]:
 ## What was learned, and what could be wrong
 
 - The table above sets each expectation beside its result. Gate G1 (a) is met only if all three of its parts are.
-- Equal counts show that the copy is Stock-Level Tracking's layer on this extraction. They do not test the layer again: that study set the universe's count beside CRSP's count, and the universe's return beside the index's own return, in its notebooks 02 and 04.
-- A count that agrees does not show that the right stocks are in the universe, only that their number is right. Stock-Level Tracking's comparison of returns is the finer test, and it stands for this study through the copy.
+- Equal counts show that the copy is S&P 500 index tracking and performance attribution's layer on this extraction. They do not test the layer again: that study set the universe's count beside CRSP's count, and the universe's return beside the index's own return, in its notebooks 02 and 04.
+- A count that agrees does not show that the right stocks are in the universe, only that their number is right. S&P 500 index tracking and performance attribution's comparison of returns is the finer test, and it stands for this study through the copy.
 - The universe reads membership on the last trading day of the month before, so a stock that joins mid-month enters the universe the month after. Every characteristic in notebooks 03 and 04 is measured on that same day, so the panel uses nothing dated after the last trading day of the month before. Notebooks 04 and 05 give what this does not rule out: restated accounts and revised data.
 '''),
 ]
@@ -693,8 +693,8 @@ NB03 = [
     md('''
 ## What I expect to see, and where it comes from
 
-1. Size is present in all but 10 of the panel's 204,520 member-months: Stock-Level Tracking's `delistings_by_year.csv` counts 10 member-months without a start-of-month capitalisation from 1991 to 2024.
-2. Volatility, the largest daily return, beta and idiosyncratic volatility are present for more than 98 per cent of member-months in every year. In Stock-Level Tracking's `daily_coverage_by_year.csv` at least 99.64 per cent of member-days have a daily return in every year from 1990, the lowest in 2000. A member needs 15 returns in a month and 120 in 252 days, and a stock that entered the index from a recent listing can fall short of 120.
+1. Size is present in all but 10 of the panel's 204,520 member-months: S&P 500 index tracking and performance attribution's `delistings_by_year.csv` counts 10 member-months without a start-of-month capitalisation from 1991 to 2024.
+2. Volatility, the largest daily return, beta and idiosyncratic volatility are present for more than 98 per cent of member-months in every year. In S&P 500 index tracking and performance attribution's `daily_coverage_by_year.csv` at least 99.64 per cent of member-days have a daily return in every year from 1990, the lowest in 2000. A member needs 15 returns in a month and 120 in 252 days, and a stock that entered the index from a recent listing can fall short of 120.
 3. Momentum needs 13 months of history, so it is missing for a stock listed less than 13 months before. The S&P 500 adds few such stocks, so momentum is expected above 97 per cent in every year, a figure not read from the data.
 4. The mean of beta across each year's member-months lies between 0.7 and 1.3 in every year. The members make up most of the market's value, so their betas weighted by value average close to one. The mean here gives each member the same weight, so it can stray further, most likely around 2000, when the largest technology stocks moved the market and many other members did not move with them. With no verdict.
 5. The median volatility across members is highest in 2008 or 2009. The volatility of a member-month in year y is measured in the month before, so the falls of late 2008 and early 2009 reach both years. With no verdict.
@@ -719,7 +719,7 @@ print(f"member-months {len(members):,} | months {members['month'].nunique()} | s
     md('''
 ## 2. The four characteristics from the monthly file
 
-The monthly file is read for the panel's stocks over every month it holds, since momentum in January 1991 reaches back to December 1989. `characteristics.monthly_characteristics` gives size, momentum, reversal and dollar volume for every member-month. Momentum is the copied function of Stock-Level Tracking, which follows Kenneth French's definition.
+The monthly file is read for the panel's stocks over every month it holds, since momentum in January 1991 reaches back to December 1989. `characteristics.monthly_characteristics` gives size, momentum, reversal and dollar volume for every member-month. Momentum is the copied function of S&P 500 index tracking and performance attribution, which follows Kenneth French's definition.
 '''),
     code('''
 t0 = time.time()
@@ -869,7 +869,7 @@ NB04 = [
     md('''
 ## What I expect to see, and where it comes from
 
-1. A GVKEY for at least 99.6 per cent of member-months in every year: Stock-Level Tracking's `sector_coverage_by_year.csv`, through the same links, finds one for at least 99.60 per cent of member-months in every year from 1990, the lowest in 2023.
+1. A GVKEY for at least 99.6 per cent of member-months in every year: S&P 500 index tracking and performance attribution's `sector_coverage_by_year.csv`, through the same links, finds one for at least 99.60 per cent of member-months in every year from 1990, the lowest in 2023.
 2. A record of the right age for more than 97 per cent of the member-months with a GVKEY in every year. S&P 500 companies file accounts every year, so a record should be missing mainly for a company whose first fiscal year in Compustat ended less than six months before, such as a recent spin-off. A figure not read from the data.
 3. A record without book-to-market for less than 10 per cent of member-months in every year. Most of these should have a book equity that is not positive, a share that grew after 2010 as large buybacks took the equity of some members below zero. The rest lack the price or the shares at the fiscal year end. A figure not read from the data.
 4. Book-to-market and operating profitability present for more than 85 per cent of member-months in every year, earnings-to-price and asset growth for more than 95 per cent. Gate G1 (b) asks 80 and 90 per cent in every month.
@@ -1030,7 +1030,7 @@ NB05 = [
 | look-ahead test | 24 of the panel's 408 months, drawn by the study's seed, built again from inputs from which every row dated after the last trading day of month t-1 is removed, and compared with the full build |
 | tolerance | the largest difference allowed between the two builds, 1e-12 |
 | verdict | met or not met: what a gate's level says of a result |
-| gate G1 | (a) the copied layer gives Stock-Level Tracking's counts, judged in notebook 02. (b) Each characteristic is present for at least 90 per cent of each month's members, book-to-market and operating profitability for at least 80 per cent, in every month from January 1991 to December 2024. (c) The look-ahead test passes on its 24 months |
+| gate G1 | (a) the copied layer gives S&P 500 index tracking and performance attribution's counts, judged in notebook 02. (b) Each characteristic is present for at least 90 per cent of each month's members, book-to-market and operating profitability for at least 80 per cent, in every month from January 1991 to December 2024. (c) The look-ahead test passes on its 24 months |
 '''),
     md('''
 ## What I expect to see, and where it comes from

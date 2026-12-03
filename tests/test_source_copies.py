@@ -1,4 +1,4 @@
-"""The code copied from Stock-Level Tracking and from Signal Evaluation: each copy is the source file unchanged, and
+"""The code copied from S&P 500 index tracking and performance attribution and from Signal Evaluation: each copy is the source file unchanged, and
 the constants the copies read are the source's.
 
 Each copy in src/mlrp/source/ is hashed against constants.COPIED_FILES or constants.BOOTSTRAP_SHA256, and fails
