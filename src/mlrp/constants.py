@@ -47,7 +47,7 @@ Sources cited by short name below:
     Analysts Journal 63(3), 79-86.
   S&P 500 index tracking and performance attribution: github.com/ochofer/stock-level-tracking, whose data layer
     this study copies (section 2).
-  Signal Evaluation: github.com/ochofer/volatility-managed-portfolios, whose
+  Volatility-managed portfolios: github.com/ochofer/volatility-managed-portfolios, whose
     block bootstrap this study copies (section 9).
 """
 
@@ -107,7 +107,7 @@ FRENCH_SERIES = ("daily market excess return", "one-month bill rate")
 # 2. The copied data layer: the universe and the returns of S&P 500 index tracking and performance attribution
 # ---------------------------------------------------------------------------
 
-# Seven modules of S&P 500 index tracking and performance attribution's package are copied verbatim into
+# Seven modules of that study's package are copied verbatim into
 # src/mlrp/source/. The names of the source's constants that they read are in a
 # file of their own there, src/mlrp/source/constants.py, each at the source's
 # value at SOURCE_COMMIT. Its constants file is not copied. The study's own
@@ -385,7 +385,7 @@ COST_BP_SENSITIVITY = 20         # the one sensitivity
 MONTHS_PER_YEAR = 12             # a Sharpe ratio is the monthly mean over the monthly standard deviation, times the square root of 12
 
 # The interval for the difference of two Sharpe ratios after Ledoit and Wolf
-# (2008), by the block bootstrap copied from Signal Evaluation. A bootstrap
+# (2008), by the block bootstrap copied from Volatility-managed portfolios. A bootstrap
 # sample is 19 blocks of 12 months, 228 months long.
 BOOTSTRAP_BLOCK_MONTHS = 12
 BOOTSTRAP_DRAWS = 2000

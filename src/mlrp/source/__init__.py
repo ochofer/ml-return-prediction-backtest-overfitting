@@ -6,7 +6,7 @@ bootstrap as the studies that built and tested them.
   github.com/ochofer/stock-level-tracking, src/slt/ at commit d799245. They read the extraction in place, build
   the S&P 500's point-in-time members and their monthly returns with the delisting rule, link each member to its
   Compustat company, compute momentum and the Newey-West standard error, and load French's files.
-- bootstrap.py: Signal Evaluation, github.com/ochofer/volatility-managed-portfolios, src/sq/bootstrap.py at commit
+- bootstrap.py: Volatility-managed portfolios, github.com/ochofer/volatility-managed-portfolios, src/sq/bootstrap.py at commit
   74ed6d1. It gives the interval for the difference of two Sharpe ratios after Ledoit and Wolf (2008).
 
 Each file is the source file unchanged, byte for byte, and tests/test_source_copies.py hashes it against
