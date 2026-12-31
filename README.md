@@ -17,8 +17,8 @@ The panel holds 204,520 member-months, 100 of them without a target, and 114,521
 - Size is missing in 10 of the 204,520 member-months, where 10 was expected (`market_summary.json`).
 - Volatility, the largest daily return, beta and idiosyncratic volatility are present for at least 0.994 of member-months in every year, the lowest in 2006, where above 0.98 was expected (`market_coverage_by_year.csv`).
 - Momentum is present for at least 0.987 of member-months in every year, the lowest in 2001, where above 0.97 was expected (`market_coverage_by_year.csv`).
-- The mean beta by year runs from 0.733 in 2000 to 1.160 in 2009, where 0.7 to 1.3 was expected (`market_summary.json`).
-- The median volatility across members is highest in 2000 (0.0272), then 2009 (0.0267) and 2008 (0.0255), where 2008 or 2009 was expected (`market_medians_by_year.csv`).
+- The mean beta by year lies between 0.733 and 1.160, where 0.7 to 1.3 was expected (`market_summary.json`).
+- The year of the highest median volatility across members is 2000, where 2008 or 2009 was expected. The medians are 0.0272 in 2000, 0.0255 in 2008 and 0.0267 in 2009, and no test compares the years (`market_medians_by_year.csv`).
 - A company in Compustat is found for at least 0.996 of member-months in every year, the lowest in 2023, where at least 0.996 was expected (`accounting_coverage_by_year.csv`).
 - An annual record of the right age is found for at least 0.998 of the member-months with a company in every year, where above 0.97 was expected (`accounting_coverage_by_year.csv`).
 - A record without book-to-market covers at most 0.069 of member-months in a year, in 2024, where below 0.10 was expected (`accounting_coverage_by_year.csv`).

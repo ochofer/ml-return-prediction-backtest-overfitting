@@ -540,7 +540,7 @@ E9_PBO_MIN = 0.25
 #      0.10 percentage points against the validation sample's choice.
 E10_MAX_DIFFERENCE = 0.10                # percentage points, in absolute value
 
-# Check, beside E8 and E9 and read by no level: how often each is met with one
+# Check, beside E8 and E9 and carrying no verdict: how often each is met with one
 # trial of a given true Sharpe ratio a year, on made-up returns, in
 # results/simulation/g3_detectable_effects.csv (notebook 12, step 6). The
 # verdicts of E8 and E9 carry that table's row with no effect beside its row at

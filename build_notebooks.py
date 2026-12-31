@@ -143,7 +143,7 @@ Each repetition keeps two numbers: the best Sharpe ratio and the deflated Sharpe
 ab = S.clauses_a_b()
 ab[["best_sharpe", "deflated_sharpe_ratio"]].describe().round(4)'''),
     md('''
-**Check: the exact expected best Sharpe ratio.** No level reads the figures of this part of the step.
+**Check: the exact expected best Sharpe ratio.** The figures of this part of the step carry no verdict.
 
 The formula of step 2 is an approximation. Its multiplier, the part in brackets, approximates the expected highest of 32 standard normal numbers: it gives 2.0999, where numerical integration gives 2.0697. The exact expected best Sharpe ratio of 32 trials with no effect follows from the distribution of one trial's Sharpe ratio:
 
@@ -191,11 +191,11 @@ d = S.clause_d()
 print("planted trial best in", round(100 * d["planted_is_best"].mean(), 1), "per cent of", len(d), "repetitions")
 d["pbo"].describe().round(4)'''),
     md('''
-**Check: the deflated Sharpe ratio on clause (d)'s repetitions.** No level reads it.
+**Check: the deflated Sharpe ratio on clause (d)'s repetitions.** It carries no verdict.
 
-Clause (d) tests the probability of backtest overfitting, and not the deflated Sharpe ratio. On its repetitions the best trial's deflated Sharpe ratio is above 0.95 in 0.542 of them, with a median of 0.957: the variance across trials includes the planted trial's Sharpe ratio, which raises the threshold from 0.1394 to 0.1753 a month on average.
+Clause (d) tests the probability of backtest overfitting, and not the deflated Sharpe ratio. On its repetitions the best trial's deflated Sharpe ratio is above 0.95 in 0.542 of them, with a median of 0.957. Its threshold is computed from the variance of the trials' Sharpe ratios, which here includes the planted trial's: the threshold's mean over the repetitions is 0.1753 a month, and with the variance of one trial with no effect, 1 / 227, the formula gives 0.1394.
 
-With the variance of the 31 other trials alone the share is 0.720. So of the gap between 0.542 and one, the planted trial's own Sharpe ratio, by raising the threshold, explains the smaller part, and the sample's 228 months the larger part.
+With the variance of the 31 other trials alone, the mean threshold is 0.1386 a month and the share above 0.95 is 0.720. No test compares the two shares or the two thresholds.
 
 The cell draws clause (d)'s 1,000 repetitions again, from its own sub-stream, and computes the deflated Sharpe ratio of the best trial in each, with its threshold, once with the variance of the 32 trials' Sharpe ratios and once with the variance of the 31 trials without an effect.
 '''),
@@ -215,7 +215,7 @@ rows = [
 ]
 display(pd.DataFrame(rows, columns=["figure", "value"]).round(4))'''),
     md('''
-**Check: the splits of clause (d).** No level reads the figures of this part of the step.
+**Check: the splits of clause (d).** The figures of this part of the step carry no verdict.
 
 Clause (d) counts repetitions: in each one, the planted trial has or has not the highest Sharpe ratio over the 228 months. The probability of backtest overfitting counts splits, and in each split the best trial is picked on one half of the months, 6 blocks of 19, which is 114 months. For each repetition the cell counts three kinds of split:
 
@@ -223,7 +223,7 @@ Clause (d) counts repetitions: in each one, the planted trial has or has not the
 - the splits in which another trial is the in-sample best and ranks in the lower half out-of-sample
 - the splits in which the planted trial is the in-sample best and ranks in the lower half out-of-sample
 
-The last two kinds together are the splits that the probability of backtest overfitting counts, so its mean over the repetitions is the sum of two parts. The best trial on a half of 114 months is the planted one less often than the best trial on the whole window of 228 months, and the splits in which another trial is picked are where a probability above zero comes from.
+The last two kinds together are the splits that the probability of backtest overfitting counts, so its mean over the repetitions is the sum of two parts. A trial with no effect has a Sharpe ratio with a standard error of 1 / √113 = 0.094 a month on a half of 114 months, and 1 / √227 = 0.066 on the whole window of 228 months, so in a split another trial can have the highest in-sample Sharpe ratio even when the planted trial has the highest over the 228 months. The splits in which another trial is picked are where a probability above zero comes from.
 '''),
     code('''
 splits = S.clause_d_splits()
@@ -244,9 +244,9 @@ display(pd.DataFrame(rows, columns=["figure", "value"]).round(4))'''),
 **Check: the bound beside the share.** It carries no verdict. Of the splits in which another trial is picked, the share that ends in the lower half out-of-sample cannot exceed 16/31 = 0.516 on average, because the two halves of the months are independent, so the out-of-sample rank of a picked trial without an effect is uniform among the 31 trials without one, and it ends in the lower half only if at most 15 of them are below it. The standard error in the table is computed from the counts of each repetition, as the spread of a ratio of two sums over 1,000 independent repetitions.
 '''),
     md('''
-**Check: the share over further repetitions.** No level reads it.
+**Check: the share over further repetitions.** It carries no verdict.
 
-On these 1,000 repetitions the share is 0.543, 2.4 standard errors above the bound. Over 20,000 further repetitions it is 0.515, with a standard error of 0.0023, within one standard error of the bound.
+On these 1,000 repetitions the share is 0.543, 2.4 standard errors above the bound, a margin statistically significant at the 5 per cent level. Over 20,000 further repetitions it is 0.515, with a standard error of 0.0023, 0.3 standard errors from the bound, and no difference from the bound is detected at the 5 per cent level.
 
 The cell draws the further repetitions of clause (d)'s setting from the sub-stream of the bound (constants section 14). It takes about a minute.
 '''),
@@ -260,7 +260,7 @@ display(pd.DataFrame(rows, columns=["figure", "share", "standard error", "repeti
 print("bound 16/31:", round(bound["bound"], 4), "| distance of the further share from it:",
       round(bound["distance_from_bound_in_standard_errors"], 1), "standard errors")'''),
     md('''
-**Check: the detectable effects, beside clauses (b) and (d).** No level reads it.
+**Check: the detectable effects, beside clauses (b) and (d).** It carries no verdict.
 
 Clause (b) has no trial with an effect, and clause (d) one trial of 1.0 a year. The table fills in between and above: in each row the first trial has the true Sharpe ratio a year of its row, 0, 0.25, 0.5, 0.75, 1.0 or 1.5, and the other 31 trials have none, at 228 months, 32 trials and 12 blocks, over 1,000 repetitions. Each row draws from its own position on the sub-stream of the detectable effects (constants section 14). For each row the table gives the share of repetitions in which the first trial is the best, the share in which the best trial's deflated Sharpe ratio is above 0.95 and its median, and the mean probability of backtest overfitting and the share of repetitions in which it is below 0.25.
 
@@ -270,7 +270,7 @@ Expectations E8 and E9 (constants section 13) read the same two statistics on th
 effects = S.detectable_effects()
 display(effects.drop(columns="repetitions").round(3))'''),
     md('''
-With no effect in any of 32 trials, E8 would be met in 1.00 of the repetitions and E9 in 0.91. With a true Sharpe ratio of 0.5 a year in one of them, half the effect planted in clause (d), they would be met in 0.98 and 0.70. So a verdict of met on E8 hardly separates no effect from an effect of that size.
+With no effect in any of 32 trials, E8 would be met in 1.00 of the repetitions and E9 in 0.91. With a true Sharpe ratio of 0.5 a year in one of them, half the effect planted in clause (d), they would be met in 0.98 and 0.70. So against an effect of that size the test in E8 has a power of 0.02: the deflated Sharpe ratio is at or above 0.95 in 0.02 of the repetitions.
 '''),
     md('''
 ## 7. The verdicts
@@ -304,14 +304,14 @@ print("written:", path.relative_to(ROOT))'''),
 
 What the gate shows when its four clauses are met:
 
-- The code of the expected best Sharpe ratio, of the deflated Sharpe ratio and of the probability of backtest overfitting returns the known answers on returns with no true effect, and when one trial has a true effect of 1.0 a year the mean probability of backtest overfitting falls from 0.498 to 0.100.
-- The deflated Sharpe ratio of the best of 32 trials with no effect sits near one half: picking the best of 32 gives a Sharpe ratio that looks better than any single trial, and the statistic corrects for that selection.
+- The code of the expected best Sharpe ratio, of the deflated Sharpe ratio and of the probability of backtest overfitting returns the known answers on returns with no true effect, where the mean probability of backtest overfitting is 0.498, within clause (c)'s range of 0.45 to 0.55. With one trial given a true effect of 1.0 a year it is 0.100, below clause (d)'s level of 0.25.
+- The median deflated Sharpe ratio of the best of 32 trials with no effect is 0.479, within clause (b)'s range of 0.40 to 0.60, and the deflated Sharpe ratio is above 0.95 in 1 of the 4,000 repetitions: the statistic sets the highest of 32 Sharpe ratios against the expected best of 32 trials with no effect, and so corrects for having picked the highest.
 
 What could be wrong, and where each point is taken up:
 
-- The returns here are independent and normal. The study's long-short returns have more extreme months than the normal distribution allows. The deflated Sharpe ratio takes the best trial's own skewness and kurtosis into account, and notebook 13 shows both beside it.
-- The statistic counts the 32 trials as independent. The configurations of one model move together, so the study's trials are fewer in effect. Counting 32 makes the bar higher, and notebook 13 shows the paper's adjustment for correlated trials beside it, with no verdict.
-- One estimate of the probability of backtest overfitting is noisy, as the spread in step 5 shows. Notebook 13 shows the study's figure beside the two distributions this notebook wrote, at the same months, trials and blocks.
+- The returns here are independent and normal, and the study's long-short returns need not be: notebook 13 will measure the best trial's skewness and kurtosis, which the deflated Sharpe ratio takes into account, and will show both beside it.
+- The statistic counts the 32 trials as independent. If the configurations of one model move together, the study's trials are fewer in effect, and since the threshold rises with the number of trials, counting 32 sets it higher than their effective number would. Notebook 13 will show the paper's adjustment for correlated trials beside it, with no verdict.
+- One estimate of the probability of backtest overfitting is noisy, as the spread in step 5 shows. Notebook 13 will show the study's figure beside the two distributions this notebook wrote, at the same months, trials and blocks.
 '''),
 ]
 
@@ -789,7 +789,7 @@ print(coverage.to_string())
 print()
 print(medians.to_string())
 print()
-print("mean beta by year, lowest", beta_mean.min(), "in", int(beta_mean.idxmin()), "| highest", beta_mean.max(), "in", int(beta_mean.idxmax()))
+print("mean beta by year, between", beta_mean.min(), "and", beta_mean.max())
 print("the three years of the highest median volatility:", [int(y) for y in medians["volatility"].sort_values(ascending=False).index[:3]])
 '''),
     md('''
@@ -824,7 +824,7 @@ print(results.to_string(index=False))
     md('''
 ## What was learned, and what could be wrong
 
-- The table above sets each expectation beside its result. None has a verdict here: coverage is judged by gate G1 (b) in notebook 05.
+- The table above sets each expectation beside its result. None has a verdict here: coverage is judged by gate G1 (b) in notebook 05. Expectation 5 reads the year with the highest median volatility, and no test covers the differences between the years' medians, which the medians table gives.
 - Beta and idiosyncratic volatility are measured against French's market, the return of all CRSP stocks weighted by their market value, and over a year of daily returns. Ang, Hodrick, Xing and Zhang (2006) measure idiosyncratic volatility within one month, against the market and two portfolios that stand for size and value.
 - The monthly file's volume enters only dollar volume. Anderson and Dyl (2007) state that trading volume has historically been overstated for NASDAQ stocks relative to NYSE stocks. Dollar volume is ranked within each month, so an overstatement that moves every NASDAQ stock alike moves their ranks against NYSE stocks. The panel does not correct for it.
 - Each characteristic is measured from days up to the last trading day of month t-1. Notebook 05 builds 24 months a second time, from inputs cut at that day, and compares the two builds, which is the test that nothing later was used.

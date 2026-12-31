@@ -219,17 +219,26 @@ def test_the_figures_notebook_12_quotes_from_its_run():
     text = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "markdown")
     dd, bound, d = beside["deflated_sharpe_ratio_on_clause_d"], beside["bound_further_repetitions"], beside["beside_clause_d"]
     quoted = [
-        f"falls from {summary['c']['mean_pbo']:.3f} to {summary['d']['mean_pbo']:.3f}",
+        f"overfitting is {summary['c']['mean_pbo']:.3f}, within clause (c)'s range of 0.45 to 0.55",
+        f"a true effect of 1.0 a year it is {summary['d']['mean_pbo']:.3f}, below clause (d)'s level of 0.25",
+        f"the best of 32 trials with no effect is {summary['b']['median']:.3f}, within clause (b)'s range of 0.40 to 0.60, "
+        f"and the deflated Sharpe ratio is above 0.95 in {round(summary['b']['share_above_level'] * summary['b']['repetitions'])} "
+        f"of the {summary['b']['repetitions']:,} repetitions",
         f"above 0.95 in {dd['share_above_level']:.3f} of them, with a median of {dd['median']:.3f}",
-        f"from {dd['threshold_without_effect']:.4f} to {dd['mean_threshold']:.4f} a month on average",
+        f"the threshold's mean over the repetitions is {dd['mean_threshold']:.4f} a month, and with the variance of one "
+        f"trial with no effect, 1 / 227, the formula gives {dd['threshold_without_effect']:.4f}",
         f"the share is {d['share_lower_when_other_picked']:.3f}, "
         f"{(d['share_lower_when_other_picked'] - d['share_lower_bound_without_effect']) / d['share_lower_when_other_picked_se']:.1f} standard errors above the bound",
         f"Over {bound['repetitions']:,} further repetitions it is {bound['share_lower_when_other_picked']:.3f}, "
-        f"with a standard error of {bound['standard_error']:.4f}",
-        f"With the variance of the 31 other trials alone the share is "
+        f"with a standard error of {bound['standard_error']:.4f}, "
+        f"{abs(bound['distance_from_bound_in_standard_errors']):.1f} standard errors from the bound",
+        f"With the variance of the 31 other trials alone, the mean threshold is "
+        f"{dd['with_the_variance_of_31_without_effect']['mean_threshold']:.4f} a month and the share above 0.95 is "
         f"{dd['with_the_variance_of_31_without_effect']['share_above_level']:.3f}",
         f"E8 would be met in {effects.loc[0.0, 'share_e8_met']:.2f} of the repetitions and E9 in {effects.loc[0.0, 'share_e9_met']:.2f}",
         f"they would be met in {effects.loc[0.5, 'share_e8_met']:.2f} and {effects.loc[0.5, 'share_e9_met']:.2f}",
+        f"the test in E8 has a power of {effects.loc[0.5, 'share_dsr_above_0.95']:.2f}: the deflated Sharpe ratio is at or "
+        f"above 0.95 in {effects.loc[0.5, 'share_dsr_above_0.95']:.2f} of the repetitions",
     ]
     missing = [q for q in quoted if q not in text]
     assert not missing, f"notebook 12 does not quote {missing}"
