@@ -95,8 +95,10 @@ def test_the_models_named_by_the_measures_and_the_expectations():
     assert set(C.E2_NONLINEAR_MODELS) <= set(C.MODELS) and C.E7_MODELS == C.E2_NONLINEAR_MODELS
     assert C.E6_MODELS == tuple(m for m in C.MODELS if m != C.DM_BENCHMARK)
     assert set(C.CV_MODELS) <= set(C.MODELS)
-    assert C.HOLM_FAMILIES == {"diebold_mariano": len(C.MODELS) - 1, "rank_correlation": len(C.MODELS),
-                               "sharpe_difference": len(C.E6_MODELS)}
+    assert C.DM_E2_BENCHMARK in C.MODELS and C.DM_E2_BENCHMARK not in C.E2_NONLINEAR_MODELS
+    assert C.HOLM_FAMILIES == {"diebold_mariano": len(C.MODELS) - 1,
+                               "diebold_mariano_elastic_net": len(C.E2_NONLINEAR_MODELS),
+                               "rank_correlation": len(C.MODELS), "sharpe_difference": len(C.E6_MODELS)}
 
 
 def test_the_levels_are_ordered():

@@ -358,12 +358,15 @@ R2_DENOMINATOR_DEMEANED = False
 
 NEWEY_WEST_LAGS = 12             # for the mean monthly rank correlation and the Diebold-Mariano statistic
 DM_BENCHMARK = "ols3"            # each tuned model is compared with OLS-3: five statistics with a verdict (E3)
-DM_CRITICAL_VALUE = 1.96         # the absolute value E3 compares each statistic with
+DM_E2_BENCHMARK = "elastic_net"  # each non-linear model is compared with the tuned elastic net: three statistics (E2)
+DM_CRITICAL_VALUE = 1.96         # the absolute value E2, E3 and E4 compare each statistic with, and
+                                 # the number of standard errors on each side of the intervals of E1, E4 and E10
 
 # Families of tests read together. Holm's adjusted value stands beside the plain
 # one in each.
 HOLM_FAMILIES = {
     "diebold_mariano": 5,        # the five tuned models against OLS-3
+    "diebold_mariano_elastic_net": 3,  # the three non-linear models against the tuned elastic net (E2)
     "rank_correlation": 6,       # the six tuned models' mean rank correlations
     "sharpe_difference": 5,      # the five intervals of E6
 }
@@ -395,7 +398,9 @@ BOOTSTRAP_SOURCE_COMMIT = "74ed6d1"
 BOOTSTRAP_FILE = "src/sq/bootstrap.py"
 BOOTSTRAP_SHA256 = "6b713dce9b1f969e3862acf5fedf2b4f55f88251c963af613a09fdbfdc9ef89e"   # at BOOTSTRAP_SOURCE_COMMIT, copied into src/mlrp/source/bootstrap.py
 
-# The size checks of the three tests that expectations E3, E4 and E6 read: the
+# The size checks of the three tests the expectations read: the Diebold-Mariano
+# statistic (E2 and E3, and the intervals of E1 and E10, which use its series),
+# the Newey-West mean rank correlation (E4) and the bootstrap interval (E6): the
 # rejection rate of each at 228 months on made-up data, and the difference each
 # detects at this power. The bootstrap's are run at blocks of 12, 6 and 3 months.
 # The other settings of the checks are proposed in milestone 2 and set in a
@@ -486,7 +491,7 @@ G3_D_ANNUAL_SHARPE = 1.0             # the planted trial's true Sharpe ratio a y
 G3_D_BEST_SHARE_MIN = 0.90
 G3_D_PBO_MAX = 0.25
 
-# Check, beside the four clauses and read by no level: three sets of figures.
+# Check, beside the four clauses and carrying no verdict: three sets of figures.
 # - The deflated Sharpe ratio of the best trial on clause (d)'s own repetitions.
 # - The detectable effects: one trial with each of these true Sharpe ratios a
 #   year and 31 trials without one, at the study's months, trials and blocks,
@@ -501,23 +506,35 @@ G3_BOUND_REPETITIONS = 20_000
 # 13. The expectations, over the test window
 # ---------------------------------------------------------------------------
 
-# E1: the tuned elastic net's R² is within 0.10 percentage points of
-#     OLS-12's. Twelve characteristics on at least 60,000 training rows leave
-#     little to shrink.
+# E1: the 95 per cent interval for the difference between the tuned elastic
+#     net's R² and OLS-12's lies within plus and minus 0.10 percentage points.
+#     The interval is the difference plus and minus DM_CRITICAL_VALUE standard
+#     errors. The standard error is the Newey-West one, at NEWEY_WEST_LAGS, of the
+#     sum over the months of each month's difference in the two forecasts' squared
+#     errors, summed over its members and divided by the test window's sum of
+#     squared returns, the R²'s denominator. That sum is the difference in R².
+#     Twelve characteristics on at least 60,000 training rows leave little to
+#     shrink.
 E1_MAX_DIFFERENCE = 0.10                 # percentage points, in absolute value
 # E2: at least two of the three non-linear models (random forest, boosted trees,
-#     network) have a higher R² than the tuned elastic net. Table 1 of
-#     Gu, Kelly and Xiu (2020) on the 1,000 largest stocks gives the direction.
+#     network) have a higher R² than the tuned elastic net by a margin
+#     statistically significant at the 5 per cent level: a Diebold-Mariano
+#     statistic against the tuned elastic net (DM_E2_BENCHMARK), computed as in
+#     E3, beyond DM_CRITICAL_VALUE in the non-linear model's favour. Holm's
+#     adjusted value stands beside each, as a family of three. Table 1 of Gu,
+#     Kelly and Xiu (2020) on the 1,000 largest stocks gives the direction.
 E2_NONLINEAR_MODELS = ("random_forest", "boosted_trees", "network")
 E2_MIN_ABOVE = 2
 # E3: none of the five Diebold-Mariano statistics against OLS-3 exceeds 1.96 in
 #     absolute value (DM_CRITICAL_VALUE).
 E3_MAX_BEYOND = 0
-# E4: every tuned model's mean monthly rank correlation is below 0.05, and for at
-#     least four of the six it is within two Newey-West standard errors of zero.
-#     Two standard errors are a distance and not a test level.
+# E4: for every tuned model, the upper end of the 95 per cent interval of the
+#     mean monthly rank correlation, the mean plus DM_CRITICAL_VALUE Newey-West
+#     standard errors at NEWEY_WEST_LAGS, is below 0.05, so the data rule out a
+#     mean rank correlation of 0.05. For at least four of the six, the mean rank
+#     correlation is not statistically significant at the 5 per cent level: its
+#     Newey-West t-ratio is within DM_CRITICAL_VALUE in absolute value.
 E4_MEAN_RANK_CORRELATION_MAX = 0.05
-E4_STANDARD_ERRORS = 2.0
 E4_MIN_WITHIN = 4
 # E5: in each of the three non-linear models, the eight characteristics of
 #     E5_GROUPS carry more than two thirds of the importance, their share by
@@ -535,9 +552,11 @@ E7_MODELS = E2_NONLINEAR_MODELS
 # E8: the best trial's deflated Sharpe ratio is below DSR_LEVEL.
 # E9: the probability of backtest overfitting is at least 0.25.
 E9_PBO_MIN = 0.25
-# E10: for the elastic net and the boosted trees, choosing the configuration by
-#      purged and embargoed cross-validation changes the R² by less than
-#      0.10 percentage points against the validation sample's choice.
+# E10: for the elastic net and the boosted trees (CV_MODELS), the 95 per cent
+#      interval for the difference between the R² of the configuration chosen by
+#      purged and embargoed cross-validation and that of the validation sample's
+#      choice lies within plus and minus 0.10 percentage points. The interval is
+#      computed as in E1.
 E10_MAX_DIFFERENCE = 0.10                # percentage points, in absolute value
 
 # Check, beside E8 and E9 and carrying no verdict: how often each is met with one
@@ -561,7 +580,7 @@ SEED_STREAMS = {
     "models": 3,                 # the forests, the boosted trees and the network
     "bootstrap": 4,              # the block bootstrap of E6
     "made_up_data": 5,           # the tests' and the proposals' made-up data
-    "size_checks": 6,            # the size checks of E3, E4 and E6
+    "size_checks": 6,            # the size checks of section 9's three tests
 }
 
 # Gate G3's simulation draws each clause from a sub-stream of its stream:

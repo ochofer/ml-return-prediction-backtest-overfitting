@@ -14,12 +14,12 @@ The draws come from the seed's stream for this simulation, with one sub-stream p
 (constants section 14), so that each clause's draws are the same whatever the number of
 repetitions of the others.
 
-Beside the clauses, and read by no level, the module computes the exact expected best Sharpe
+Beside the clauses, and carrying no verdict, the module computes the exact expected best Sharpe
 ratio of trials with no effect, against which the formula of clause (a) is an approximation,
 and the splits of clause (d): how often the trial with the true effect is picked on one half
 of the months, and which splits make up the probability of backtest overfitting.
 
-Three checks beside the clauses, which no level reads either: the deflated Sharpe ratio of the
+Three checks beside the clauses, which carry no verdict either: the deflated Sharpe ratio of the
 best trial on clause (d)'s own draws, the detectable effects (how both statistics respond to
 one trial with a true Sharpe ratio from 0 to 1.5 a year), and the share beside clause (d)'s
 bound over further repetitions. The last two draw from sub-streams of their own (constants
@@ -174,7 +174,7 @@ def exact_expected_best_sharpe(months: int = C.G3_MONTHS, trials: int = C.G3_TRI
 def beside_clause_a(ab: pd.DataFrame, months: int = C.G3_MONTHS, trials: int = C.G3_TRIALS) -> dict:
     """The simulation's mean best Sharpe ratio against the exact expected value, with the mean's
     standard error, the standard deviation of the best Sharpe ratios over the square root of the
-    number of repetitions, and the distance between the two in standard errors. No level reads it."""
+    number of repetitions, and the distance between the two in standard errors. It carries no verdict."""
     exact = exact_expected_best_sharpe(months, trials)
     mean = float(ab["best_sharpe"].mean())
     se = float(ab["best_sharpe"].std(ddof=1)) / math.sqrt(len(ab))
@@ -219,7 +219,7 @@ def beside_clause_d(splits: pd.DataFrame) -> dict:
     out-of-sample rank of a picked trial without an effect is uniform among the trials - 1 trials without one.
     It ends in the lower half only if at most trials / 2 - 1 of them are below it, which has a probability of
     (trials / 2) / (trials - 1), 16/31 for 32 trials, and less when the trial with the effect is below it as
-    well. No level reads any of it."""
+    well. It carries no verdict."""
     n = splits["splits"]
     share_planted = splits["planted_picked"] / n
     other = n - splits["planted_picked"]
@@ -268,7 +268,7 @@ def beside_clause_d_deflated(dd: pd.DataFrame, months: int = C.G3_MONTHS, trials
     """The deflated Sharpe ratio on clause (d)'s repetitions: the share above the level, its median and the
     mean threshold, beside the threshold with no effect at the variance of 1 / (T - 1). With the columns of
     clause_d_deflated() for the variance of the 31 trials without an effect, the same three figures with that
-    variance alone. No level reads them."""
+    variance alone. They carry no verdict."""
     out = {"repetitions": int(len(dd)), "level": C.DSR_LEVEL,
            "share_above_level": float((dd["deflated_sharpe_ratio"] > C.DSR_LEVEL).mean()),
            "median": float(dd["deflated_sharpe_ratio"].median()),
@@ -288,7 +288,7 @@ def detectable_effects(annual_sharpes=C.G3_DETECTABLE_ANNUAL_SHARPES, repetition
     repetitions come from its own position on the sub-stream of the detectable effects. Per row: the share
     of repetitions in which the first trial has the highest Sharpe ratio, the share in which the best trial's
     deflated Sharpe ratio is above the level and its median, the mean probability of backtest overfitting and
-    the share below 0.25, and the shares in which expectations E8 and E9 would be met. No level reads it."""
+    the share below 0.25, and the shares in which expectations E8 and E9 would be met. It carries no verdict."""
     rows = []
     for position, annual in enumerate(annual_sharpes):
         rng = rng_beside("detectable_effects", position)
@@ -316,7 +316,7 @@ def bound_share(repetitions: int = C.G3_BOUND_REPETITIONS) -> dict:
     """The share beside clause (d)'s bound over further repetitions of clause (d)'s setting, drawn from the
     sub-stream of the bound: of the splits in which another trial is picked, the share that ends in the
     lower half out-of-sample, with its standard error, the bound and the distance from it in standard
-    errors. No level reads it."""
+    errors. It carries no verdict."""
     out = beside_clause_d(clause_d_splits(repetitions, rng=rng_beside("bound")))
     share, se, bound = out["share_lower_when_other_picked"], out["share_lower_when_other_picked_se"], out["share_lower_bound_without_effect"]
     return {"repetitions": out["repetitions"], "share_lower_when_other_picked": share, "standard_error": se,
@@ -373,7 +373,7 @@ def write_figures_beside(a: dict, d: dict, written_by: str, directory: pathlib.P
                          d_deflated: dict = None, bound: dict = None) -> pathlib.Path:
     """Write the figures beside clauses (a) and (d) to a file of their own in results/simulation/,
     with the deflated Sharpe ratio on clause (d)'s repetitions and the bound's share over further
-    repetitions when they are given. They depend on the seed alone, and no level reads them."""
+    repetitions when they are given. They depend on the seed alone, and they carry no verdict."""
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "g3_figures_beside.json"
     record = {"written_by": written_by, "settings": settings(), "beside_clause_a": _twelve_digits(a),
@@ -392,7 +392,7 @@ def write_figures_beside(a: dict, d: dict, written_by: str, directory: pathlib.P
 
 def write_detectable_effects(table: pd.DataFrame, directory: pathlib.Path = RESULTS_DIR) -> pathlib.Path:
     """Write the detectable effects to results/simulation/g3_detectable_effects.csv. They depend on the seed
-    alone, and no level reads them."""
+    alone, and they carry no verdict."""
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "g3_detectable_effects.csv"
     table.to_csv(path, index=False, float_format="%.12g")
