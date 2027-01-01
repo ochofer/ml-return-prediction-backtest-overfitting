@@ -358,6 +358,10 @@ R2_DENOMINATOR_DEMEANED = False
 
 NEWEY_WEST_LAGS = 12             # for the mean monthly rank correlation and the Diebold-Mariano statistic
 DM_BENCHMARK = "ols3"            # each tuned model is compared with OLS-3: five statistics with a verdict (E3)
+# The Diebold-Mariano statistic is the mean over the months of each month's
+# cross-sectional mean of the difference in the two forecasts' squared errors,
+# divided by its Newey-West standard error at NEWEY_WEST_LAGS, as in Gu, Kelly
+# and Xiu (2020).
 DM_E2_BENCHMARK = "elastic_net"  # each non-linear model is compared with the tuned elastic net: three statistics (E2)
 DM_CRITICAL_VALUE = 1.96         # the absolute value E2, E3 and E4 compare each statistic with, and
                                  # the number of standard errors on each side of the intervals of E1, E4 and E10
@@ -399,10 +403,11 @@ BOOTSTRAP_FILE = "src/sq/bootstrap.py"
 BOOTSTRAP_SHA256 = "6b713dce9b1f969e3862acf5fedf2b4f55f88251c963af613a09fdbfdc9ef89e"   # at BOOTSTRAP_SOURCE_COMMIT, copied into src/mlrp/source/bootstrap.py
 
 # The size checks of the three tests the expectations read: the Diebold-Mariano
-# statistic (E2 and E3, and the intervals of E1 and E10, which use its series),
-# the Newey-West mean rank correlation (E4) and the bootstrap interval (E6): the
-# rejection rate of each at 228 months on made-up data, and the difference each
-# detects at this power. The bootstrap's are run at blocks of 12, 6 and 3 months.
+# statistic (E2 and E3, whose Newey-West standard error the intervals of E1 and
+# E10 also use, on their own series), the Newey-West mean rank correlation (E4)
+# and the bootstrap interval (E6): the rejection rate of each at 228 months on
+# made-up data, and the difference each detects at this power. The bootstrap's
+# are run at blocks of 12, 6 and 3 months.
 # The other settings of the checks are proposed in milestone 2 and set in a
 # commit of their own before they run.
 SIZE_CHECK_POWER = 0.80

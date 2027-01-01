@@ -275,7 +275,7 @@ With no effect in any of 32 trials, E8 would be met in 1.00 of the repetitions a
     md('''
 ## 7. The verdicts
 
-The four clauses against their levels. The cell writes the three tables of repetitions, the summary and the provenance record to `results/simulation/`, and the figures of steps 3 and 6 that no level reads to two files of their own there, `g3_figures_beside.json` and `g3_detectable_effects.csv`.
+The four clauses against their levels. The cell writes the three tables of repetitions, the summary and the provenance record to `results/simulation/`, and the figures of steps 3 and 6, which carry no verdict, to two files of their own there, `g3_figures_beside.json` and `g3_detectable_effects.csv`.
 '''),
     code('''
 v = S.verdicts(ab, c, d)
